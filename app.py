@@ -22,7 +22,7 @@ from datetime import datetime, timedelta
 import pandas as pd
 import yfinance as yf
 from fastapi import FastAPI
-from fastapi.responses import JSONResponse, HTMLResponse, PlainTextResponse
+from fastapi.responses import JSONResponse, HTMLResponse, PlainTextResponse, FileResponse
 
 app = FastAPI()
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -182,6 +182,19 @@ def daily_snapshot():
             "Access-Control-Allow-Origin": "*",
         },
     )
+
+
+@app.get("/brief.js")
+def brief_js():
+    """CIO Brief engine (rules + packet builder). Served from the function so it
+    works whether or not Vercel's edge serves root files statically."""
+    return FileResponse(os.path.join(_HERE, "brief.js"), media_type="application/javascript")
+
+
+@app.get("/brief_meta.json")
+def brief_meta():
+    """Asset class / sub-group / AUM per ticker for the CIO Brief (tools/build_brief_meta.py)."""
+    return FileResponse(os.path.join(_HERE, "brief_meta.json"), media_type="application/json")
 
 
 @app.get("/", response_class=HTMLResponse)

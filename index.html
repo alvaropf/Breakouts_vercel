@@ -5,7 +5,7 @@
 <title>Breakout/Breakdown Scanner — Absolute &amp; Relative vs SPY</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0a0d10;
@@ -576,9 +576,91 @@
     border-top: 1px solid var(--border);
   }
   footer .key { color: var(--amber); font-style: italic; }
+
+  /* ===== CIO BRIEF ===== */
+  #brief-view { display: none; padding: 20px 28px 40px; max-width: 1400px; margin: 0 auto; }
+  body.brief-active #brief-view { display: block; }
+  body.brief-active #cio-view, body.brief-active .summary, body.brief-active #class-group { display: none; }
+  #rules-group { display: none; }
+  body.brief-active #rules-group { display: flex; }
+  #brief-view p { font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; line-height: 1.5; color: var(--text-dim); }
+  #brief-view .num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+  .bf-note { font-size: 10px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
+  .bf-banner { border: 1px solid var(--abs-dn); background: rgba(200,83,63,0.1); color: var(--rel-dn); padding: 8px 12px; font-size: 11px; margin-bottom: 12px; border-radius: 2px; }
+  .bf-h { font-family: 'Fraunces', serif; font-weight: 600; font-size: 20px; color: var(--text); margin: 28px 0 12px; }
+  .bf-h small { font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 10px; color: var(--text-mute); letter-spacing: 0.1em; text-transform: uppercase; margin-left: 10px; }
+  .bf-verdict { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
+  .bf-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 2px; padding: 18px 20px; }
+  .bf-tag { display: inline-block; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; padding: 3px 9px; border: 1px solid currentColor; border-radius: 2px; font-weight: 600; }
+  .bf-sentence { font-family: 'Fraunces', serif; font-weight: 600; font-size: 28px; line-height: 1.2; color: var(--text); margin: 14px 0 12px; }
+  .bf-summary p { margin-bottom: 4px; }
+  .bf-ladder { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 16px; }
+  .bf-step { text-align: center; font-size: 9.5px; padding: 7px 2px; border: 1px solid var(--border); color: var(--text-mute); letter-spacing: 0.04em; border-radius: 2px; }
+  .bf-step.now { background: var(--amber); color: #0a0d10; font-weight: 700; border-color: var(--amber); }
+  .bf-step.next { border-color: var(--amber); color: var(--amber); border-style: dashed; }
+  .bf-gauges { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .bf-gauge { background: var(--bg-card); border: 1px solid var(--border); border-radius: 2px; padding: 14px 16px; }
+  .bf-gauge .lab { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-mute); }
+  .bf-gauge .big { font-size: 22px; font-weight: 600; color: var(--text); margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+  .bf-pill { display: inline-block; font-size: 9px; letter-spacing: 0.12em; padding: 2px 7px; border-radius: 2px; font-weight: 700; margin-left: 6px; vertical-align: middle; }
+  .st-BEAR { background: var(--abs-dn); color: #fff; } .st-BULL { background: var(--abs-up); color: #0a0d10; }
+  .st-EARLY { background: var(--amber); color: #0a0d10; } .st-NEUTRAL { background: var(--neutral); color: #fff; }
+  .bf-gauge .cap { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; color: var(--text-dim); line-height: 1.35; min-height: 30px; }
+  .bf-bar { height: 3px; background: var(--border); margin-top: 8px; } .bf-bar i { display: block; height: 100%; background: var(--amber); }
+  .bf-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .bf-ins { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--neutral); border-radius: 2px; padding: 14px 16px; }
+  .bf-ins.hi { border-left-color: var(--abs-dn); } .bf-ins.md { border-left-color: var(--amber); } .bf-ins.pos { border-left-color: var(--abs-up); }
+  .bf-ins.wide { grid-column: 1 / -1; }
+  .bf-ins .cat { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-mute); }
+  .bf-ins h3 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 17px; line-height: 1.25; color: var(--text); margin: 6px 0 8px; }
+  .bf-ins .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .bf-ins .chips .rchip { font-size: 10.5px; padding: 4px 7px; }
+  .bf-rule { display: none; margin-top: 10px; font-size: 9.5px; color: var(--amber); border-top: 1px dashed var(--border-strong); padding-top: 6px; }
+  body.rules-on .bf-rule { display: block; }
+  .bf-empty { color: var(--text-mute); font-size: 11px; padding: 14px 0; }
+  .bf-board { max-height: 520px; overflow: auto; background: var(--bg-card); border: 1px solid var(--border); border-radius: 2px; }
+  .sec-row { display: grid; grid-template-columns: minmax(150px, 1.4fr) 1fr 42px 1fr 74px; gap: 10px; align-items: center; padding: 7px 14px; border-bottom: 1px solid var(--border); cursor: pointer; font-size: 11px; min-width: 520px; }
+  .sec-row:hover { background: rgba(212,165,72,0.04); }
+  .sec-row .nm { color: var(--text); } .sec-row .nm small { color: var(--text-mute); margin-left: 6px; }
+  .sec-bar { height: 10px; display: flex; } .sec-bar.l { justify-content: flex-end; } .sec-bar i { display: block; height: 100%; }
+  .sec-bar.l i { background: var(--abs-dn); } .sec-bar.r i { background: var(--abs-up); }
+  .sec-net { text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .sec-st { font-size: 9px; letter-spacing: 0.1em; text-align: center; padding: 2px 0; border-radius: 2px; text-transform: uppercase; font-weight: 700; }
+  .ss-Broken { background: var(--power-dn); color: #fff; } .ss-Weak { background: var(--abs-dn); color: #fff; }
+  .ss-Mixed { background: var(--border-strong); color: var(--text-dim); } .ss-Leading { background: var(--abs-up); color: #0a0d10; }
+  .sec-exp { display: none; padding: 8px 14px 12px; border-bottom: 1px solid var(--border); background: var(--bg-elev); min-width: 520px; }
+  .sec-exp.open { display: flex; flex-wrap: wrap; gap: 5px; }
+  .sec-exp .rchip { font-size: 10.5px; padding: 4px 7px; }
+  .bf-legend { font-size: 10px; color: var(--text-mute); margin-top: 8px; }
+  .bf-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .bf-tbl { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .bf-tbl th { text-align: left; font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-mute); font-weight: 400; padding: 4px 6px; border-bottom: 1px solid var(--border-strong); }
+  .bf-tbl td { padding: 6px; border-bottom: 1px solid var(--border); color: var(--text-dim); vertical-align: middle; }
+  .bf-tbl td.t { color: var(--text); }
+  .band { position: relative; height: 8px; background: linear-gradient(90deg, var(--abs-dn), var(--amber), var(--abs-up)); min-width: 90px; border-radius: 1px; opacity: 0.8; }
+  .band i { position: absolute; top: -3px; width: 2px; height: 14px; background: #fff; }
+  .bf-trig { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .bf-trig .lab { font-family: 'Fraunces', serif; font-weight: 600; font-size: 15px; color: var(--text); }
+  .bf-trig .cond { font-family: 'IBM Plex Sans', sans-serif; font-size: 11.5px; color: var(--text-dim); margin: 6px 0; min-height: 32px; }
+  .bf-trig .cur { font-size: 11px; color: var(--amber); }
+  .bf-meter { height: 5px; background: var(--border); margin-top: 8px; } .bf-meter i { display: block; height: 100%; background: var(--amber); }
+  .bf-hist { background: var(--bg-card); border: 1px solid var(--border); border-radius: 2px; padding: 14px; }
+  .bf-hist svg { width: 100%; height: auto; display: block; }
+  .bf-hist .key { display: flex; flex-wrap: wrap; gap: 12px; font-size: 10px; color: var(--text-mute); margin-top: 8px; }
+  .bf-hist .key b { display: inline-block; width: 9px; height: 9px; margin-right: 4px; vertical-align: -1px; }
+  .bf-foot { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; color: var(--text-mute); margin-top: 28px; border-top: 1px solid var(--border); padding-top: 12px; line-height: 1.5; }
+  @media (max-width: 900px) {
+    header { padding: 14px 16px; position: static; }
+    .header-row { flex-wrap: wrap; gap: 10px; }
+    .header-row .meta { flex-wrap: wrap; gap: 6px 14px; max-width: 100%; }
+    #brief-view { padding: 16px 16px 32px; }
+    .bf-verdict, .bf-two, .bf-cards, .bf-trig, .bf-gauges { grid-template-columns: 1fr; }
+    .bf-sentence { font-size: 23px; }
+    .bf-ladder { grid-template-columns: repeat(3, 1fr); }
+  }
 </style>
 </head>
-<body>
+<body class="brief-active">
 
 <header>
   <div class="header-row">
@@ -605,12 +687,18 @@
     <div class="control-group">
       <span class="control-label">View</span>
       <div class="toggle" id="view-toggle">
-        <button data-view="cio" class="active">CIO Scan</button>
+        <button data-view="brief" class="active">CIO Brief</button>
+        <button data-view="cio">CIO Scan</button>
         <button data-view="detail">Detail + Charts</button>
       </div>
     </div>
 
-    <div class="control-group">
+    <div class="control-group" id="rules-group">
+      <span class="control-label">Rules</span>
+      <div class="toggle"><button id="rules-btn">Show</button></div>
+    </div>
+
+    <div class="control-group" id="class-group">
       <span class="control-label">Asset Class</span>
       <div class="toggle" id="class-toggle">
         <button data-cls="ALL" class="active">All</button>
@@ -622,6 +710,7 @@
 <div class="summary" id="summary"></div>
 
 <main>
+  <div id="brief-view"></div>
   <div id="cio-view"></div>
   <div id="detail-view"></div>
 
@@ -645,6 +734,7 @@
   </div>
 </footer>
 
+<script src="brief.js"></script>
 <script>
 /* ============================================================
    UNIVERSE — Alvaro's full ETF_PreselectedList (~145 ETFs)
@@ -2039,20 +2129,145 @@ function closeChartModal() {
   document.getElementById('chart-modal').classList.remove('open');
 }
 
-function render() {
-  let rows = rowsForLookback(currentLookback);
-  if (currentClassFilter !== 'ALL') {
-    rows = rows.filter(r => r.cls === currentClassFilter);
+/* ============================================================
+   App globals expected by the CIO Brief view layer (spec §8b)
+   ============================================================ */
+const BENCH_SYMS = ['SPY'];
+const BENCH = {};                       // asset class -> benchmark (all SPY, as in breakouts.py)
+ASSET_CLASSES.forEach((c) => { BENCH[c] = 'SPY'; });
+const ROWS = {};                        // rows cached per lookback (DATA only changes on load)
+
+/* ============================================================
+   CIO BRIEF — view layer. All numbers/text come from brief.js
+   ============================================================ */
+let BRIEF_META = {};
+let BRIEF_META_OK = true;
+const REGIME_COLOR = { 'Washout': '#5a8fc7', 'Broad bear': '#c8533f', 'Narrow bear': '#d18585', 'Rotation': '#d4a548', 'Narrow bull': '#6dc88a', 'Broad bull': '#2eb86b' };
+const escHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const iso = (d) => new Date(d).toISOString().slice(0, 10);
+const usd = (v) => v >= 1e12 ? '$' + (v / 1e12).toFixed(2) + 'T' : '$' + (v / 1e9).toFixed(0) + 'B';
+
+// Last session that actually traded: the data is forward-filled onto business days, so skip repeated SPY bars
+function lastRealSession() {
+  const s = DATA['SPY']; if (!s || s.length < 2) return null;
+  for (let k = s.length - 1; k > 0; k--) {
+    const a = s[k], b = s[k - 1];
+    if (a.close !== b.close || a.open !== b.open || a.high !== b.high || a.low !== b.low) return a.date;
   }
+  return s[s.length - 1].date;
+}
+
+function briefChip(sym, conf) {
+  const r = rowsBySym[sym]; if (!r) return '';
+  const dn = (r.absBreakDn || r.relBreakDn) && !(r.absBreakUp || r.relBreakUp) ? 'dn' : 'up';
+  const life = dn === 'dn' ? (r.absLifeLow ? '☠ ' : '') : (r.absLifeHigh ? '★ ' : '');
+  return `<span class="rchip abs ${dn}${conf ? ' conf' : ''}" data-sym="${sym}" title="${escHtml(r.name)}">${life}${sym}</span>`;
+}
+
+function renderBrief(rows) {
+  const el = document.getElementById('brief-view');
+  if (!window.Brief) { el.innerHTML = '<div class="bf-banner">brief.js failed to load.</div>'; return; }
+  const last = lastRealSession(), t1 = rows.length ? rows[0].bars[rows[0].bars.length - 2].date : null;
+  const P = Brief.buildBreadthPacket(rows, currentLookback, BRIEF_META, { rsi, benchSyms: BENCH_SYMS, asOf: last ? iso(last) : null });
+  const E = Brief.evaluate(P, BRIEF_META);
+  const ageDays = last ? (Date.now() - new Date(last)) / 86400000 : 99;
+  let banners = '';
+  if (ageDays > 5) banners += `<div class="bf-banner">STALE DATA — latest session in the feed is ${iso(last)} (${Math.floor(ageDays)} days old). The brief describes that day, not today.</div>`;
+  if (!BRIEF_META_OK) banners += '<div class="bf-banner">Sector / market-cap file (brief_meta.json) did not load — sector board and cap-weighted figures are empty.</div>';
+
+  // verdict band
+  const ladder = Brief.REGIMES.map((l) => `<div class="bf-step${l === E.regime.label ? ' now' : l === E.regime.runnerUp ? ' next' : ''}">${l}</div>`).join('');
+  const gl = { breadth: 'Breadth', followThrough: 'Follow-through', capitulation: 'Capitulation', capWeighted: 'Cap-weighted' };
+  const gauges = Object.keys(gl).map((k) => { const g = E.gauges[k];
+    return `<div class="bf-gauge"><div class="lab">${gl[k]}<span class="bf-pill st-${g.state}">${g.state}</span></div><div class="big">${escHtml(g.value)}</div><div class="cap">${escHtml(g.caption)}</div><div class="bf-bar"><i style="width:${Math.round(g.pct)}%"></i></div></div>`; }).join('');
+  const col = REGIME_COLOR[E.regime.label];
+
+  // insight cards
+  const cards = E.insights.length ? E.insights.map((n) => `
+    <div class="bf-ins ${n.sev}${n.wide ? ' wide' : ''}"><div class="cat">${escHtml(n.cat)}</div><h3>${escHtml(n.headline)}</h3><p>${escHtml(n.body)}</p>
+      <div class="chips">${n.evidence.map((e) => briefChip(e.sym, e.conf)).join('')}</div>
+      <div class="bf-rule">${n.id} · fires when ${escHtml(n.cond)}</div></div>`).join('')
+    : '<div class="bf-empty">No rule fires on today\'s data.</div>';
+
+  // sector board
+  const maxN = Math.max(1, ...P.sectors.map((s) => Math.max(s.up, s.down)));
+  const board = P.sectors.map((s, ix) => {
+    const chips = s.downNames.map((x) => briefChip(x, false)).join('') + s.upNames.map((x) => briefChip(x, false)).join('');
+    return `<div class="sec-row" data-sec="${ix}"><div class="nm">${escHtml(s.name)}<small>${s.names}</small></div>
+      <div class="sec-bar l"><i style="width:${100 * s.down / maxN}%"></i></div><div class="sec-net" style="color:${s.net < 0 ? 'var(--abs-dn)' : s.net > 0 ? 'var(--abs-up)' : 'var(--text-dim)'}">${s.net > 0 ? '+' : ''}${s.net}</div>
+      <div class="sec-bar r"><i style="width:${100 * s.up / maxN}%"></i></div><div class="sec-st ss-${s.status}">${s.status}</div></div>
+      <div class="sec-exp" id="sec-exp-${ix}">${chips}</div>`; }).join('');
+
+  const S = Brief.CONFIG.status;
+  const splits = E.splits.length ? `<table class="bf-tbl"><tr><th>Theme</th><th>Up side</th><th>Down side</th></tr>${E.splits.map((s) =>
+    `<tr><td class="t">${escHtml(s.theme)}</td><td>${escHtml(s.up.label)} · <span style="color:var(--abs-up)">${s.up.status}</span> (${s.up.up}↑ ${s.up.down}↓)</td><td>${escHtml(s.down.label)} · <span style="color:var(--abs-dn)">${s.down.status}</span> (${s.down.up}↑ ${s.down.down}↓)</td></tr>`).join('')}</table>`
+    : '<div class="bf-empty">No theme is split right now: no pair has one side Leading and the other Weak or Broken.</div>';
+  const hold = `<table class="bf-tbl"><tr><th>Name</th><th>Mkt cap</th><th>Position in ${P.lookback}D band</th></tr>${P.holdouts.map((h) =>
+    `<tr><td class="t"><span class="rchip abs up" data-sym="${h.sym}" style="font-size:10px;padding:2px 5px;">${h.sym}</span> ${escHtml(h.name)}</td><td class="num">${usd(h.mcap)}</td><td>${h.bandPos == null ? '–' : `<div class="band"><i style="left:${Math.round(h.bandPos * 100)}%"></i></div>`}</td></tr>`).join('')}</table>`;
+
+  const trig = E.triggers.map((t) => `<div class="bf-card"><div class="lab">${escHtml(t.label)}</div><div class="cond">${escHtml(t.cond)}</div><div class="cur">now: ${escHtml(t.current)}</div><div class="bf-meter"><i style="width:${t.distance}%"></i></div><div class="bf-legend">${t.distance}% of the way</div></div>`).join('');
+
+  const C = P.counts;
+  // headline metrics with 1D / 5D / 20D change (green = bullish move, red = bearish move)
+  const CH = [['Price breakouts (abs ↑)', C.absUp.n, 'absUp', 1, 0], ['Price breakdowns (abs ↓)', C.absDn.n, 'absDn', -1, 0],
+    ['Breakdowns ÷ breakouts', P.ratios.absDnOverUp, 'ratio', -1, 2], ['Reversion asymmetry (pts)', P.ratios.reversionAsymmetry, 'asym', -1, 1],
+    ['New highs (today)', P.sessionNow.newHi, 'newHi', 1, 0], ['New lows (today)', P.sessionNow.newLo, 'newLo', -1, 0]];
+  const dcell = (v, good, dp) => v == null ? '<td class="num" style="color:var(--text-mute)">–</td>'
+    : `<td class="num" style="color:${v === 0 ? 'var(--text-dim)' : v * good > 0 ? 'var(--abs-up)' : 'var(--abs-dn)'}">${v > 0 ? '+' : ''}${v.toFixed(dp)}</td>`;
+  const changes = `<table class="bf-tbl"><tr><th>Metric</th><th>Now</th><th>vs 1D</th><th>vs 5D</th><th>vs 20D</th></tr>${CH.map(([n, now, k, good, dp]) =>
+    `<tr><td class="t">${n}</td><td class="num">${Number(now).toFixed(dp)}</td>${['d1', 'd5', 'd20'].map(d => dcell(P.changes[k][d], good, dp)).join('')}</tr>`).join('')}</table>`;
+
+  el.innerHTML = `${banners}
+    <div class="bf-note">Last session ${last ? iso(last) : '—'} · signals read at ${t1 ? iso(t1) : '—'} close (T-1) · ${P.lookback}D lookback · ${P.universe.n} names (repeat tickers removed, benchmarks ${P.universe.excludedBenchmarks.join('/')} excluded) · ${ASSET_CLASSES.map(c => c + ' group vs ' + BENCH[c]).join(' · ')}</div>
+    <div class="bf-verdict">
+      <div class="bf-card"><span class="bf-tag" style="color:${col}">${E.regime.label}</span>
+        <div class="bf-sentence">${escHtml(E.verdict.sentence)}</div>
+        <div class="bf-summary">${E.verdict.summary.map((x) => `<p>${escHtml(x)}</p>`).join('')}</div>
+        <div class="bf-ladder">${ladder}</div></div>
+      <div class="bf-gauges">${gauges}</div></div>
+    <div class="bf-h">What changed<small>change vs 1, 5 and 20 sessions ago · green = bullish move</small></div><div class="bf-card">${changes}</div>
+    <div class="bf-h">Read this first</div><div class="bf-cards">${cards}</div>
+    <div class="bf-h">Sector board<small>industries with at least one flagged name · sorted by net · click a row</small></div>
+    <div class="bf-board">${board}</div>
+    <div class="bf-legend">Status from flagged names (abs or rel), min ${S.minFlagged} flagged: Broken = down share ≥ ${S.broken * 100}% · Weak ≥ ${S.weak * 100}% · Leading = up share ≥ ${S.leading * 100}% · otherwise Mixed. ☠ life-low · ★ life-high.</div>
+    <div class="bf-two"><div><div class="bf-h">Splits inside a theme</div><div class="bf-card">${splits}</div></div>
+      <div><div class="bf-h">Largest names with no signal<small>on none of the four lists: neither breaking out nor down</small></div><div class="bf-card">${hold}</div></div></div>
+    <div class="bf-h">What would change the view</div><div class="bf-trig">${trig}</div>
+    <div class="bf-h">Breadth history<small>last ${Math.min(60, P.history.length)} sessions · new highs up, new lows down</small></div>
+    <div class="bf-hist">${briefHistory(P.history.slice(-60))}</div>
+    <div class="bf-foot">How this is made: every figure is computed by fixed rules in brief.js from the same scanner signals shown on the other tabs; no model writes it, and the same data always gives the same text. Sub-groups are hand-mapped and "market cap" is fund AUM from ETF_PreselectedList.csv, so cap-weighted means AUM-weighted (brief_meta.json); prices come from Yahoo Finance via export_web.py. History is re-derived from price data for each past session rather than from stored files. ${P.universe.withMarketCap} of ${P.universe.n} names have an AUM figure.</div>`;
+}
+
+function briefHistory(h) {
+  if (h.length < 5) return '<div style="border:1px dashed var(--border-strong);padding:40px;text-align:center;color:var(--text-mute);font-size:11px;">Needs history</div>';
+  const W = 900, top = 10, mid = 90, bot = 170, bw = W / h.length, mx = Math.max(1, ...h.map((x) => Math.max(x.newHi, x.newLo)));
+  const bars = h.map((x, k) => { const hx = (x.newHi / mx) * (mid - top), lx = (x.newLo / mx) * (bot - mid);
+    return `<rect x="${k * bw + 1}" y="${mid - hx}" width="${bw - 2}" height="${hx}" fill="#2eb86b"><title>${iso(x.date)} · ${x.newHi} new highs · ${x.newLo} new lows · ${x.regime}</title></rect><rect x="${k * bw + 1}" y="${mid}" width="${bw - 2}" height="${lx}" fill="#c8533f"/>`; }).join('');
+  const strip = h.map((x, k) => `<rect x="${k * bw}" y="180" width="${bw}" height="14" fill="${REGIME_COLOR[x.regime]}"><title>${iso(x.date)} · ${x.regime}</title></rect>`).join('');
+  const key = Brief.REGIMES.map((l) => `<span><b style="background:${REGIME_COLOR[l]}"></b>${l}</span>`).join('');
+  return `<svg viewBox="0 0 ${W} 214" role="img" aria-label="New highs and lows with regime strip"><line x1="0" x2="${W}" y1="${mid}" y2="${mid}" stroke="#2a333e"/>${bars}${strip}
+    <text x="0" y="209" fill="#5a636d" font-size="10" font-family="JetBrains Mono">${iso(h[0].date)}</text><text x="${W}" y="209" text-anchor="end" fill="#5a636d" font-size="10" font-family="JetBrains Mono">${iso(h[h.length - 1].date)}</text></svg><div class="key">${key}</div>`;
+}
+
+function render() {
+  // Brief reads ALL classes, before the class filter (spec §3a)
+  const allRows = ROWS[currentLookback] || (ROWS[currentLookback] = rowsForLookback(currentLookback));
+  const spy = DATA['SPY'];
   document.getElementById('univ-count').textContent = UNIVERSE.length - 1;
-  document.getElementById('asof').textContent = new Date().toISOString().slice(0, 10) + ' · last 5 sessions';
+  document.getElementById('asof').textContent = (spy && spy.length ? iso(spy[spy.length - 1].date) : '—') + ' · last 5 sessions';
   document.getElementById('mode-badge').textContent = MODE === 'live' ? 'LIVE' : 'MOCK DATA';
   document.getElementById('mode-badge').style.color = MODE === 'live' ? 'var(--abs-up)' : 'var(--amber)';
   document.getElementById('mode-badge').style.borderColor = MODE === 'live' ? 'var(--abs-up)' : 'var(--amber)';
 
   rowsBySym = {};
-  rows.forEach(r => { rowsBySym[r.sym] = r; });
+  allRows.forEach(r => { rowsBySym[r.sym] = r; });   // all rows, so Brief chips open charts regardless of the class filter
 
+  if (document.body.classList.contains('brief-active')) { renderBrief(allRows); return; }   // other views are hidden
+
+  let rows = allRows;
+  if (currentClassFilter !== 'ALL') {
+    rows = rows.filter(r => r.cls === currentClassFilter);
+  }
   renderSummary(rows);
   renderCIO(rows);
   // Detail view: only render when it's actually visible (144 charts is heavy)
@@ -2076,13 +2291,20 @@ document.querySelectorAll('#view-toggle button').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('#view-toggle button').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    if (btn.dataset.view === 'detail') {
-      document.body.classList.add('detail-active');
-      render();
-    } else {
-      document.body.classList.remove('detail-active');
-    }
+    document.body.classList.toggle('brief-active', btn.dataset.view === 'brief');
+    document.body.classList.toggle('detail-active', btn.dataset.view === 'detail');
+    render();
   });
+});
+document.getElementById('rules-btn').addEventListener('click', (e) => {
+  const on = document.body.classList.toggle('rules-on');
+  e.target.textContent = on ? 'Hide' : 'Show';
+});
+document.getElementById('brief-view').addEventListener('click', (e) => {
+  const chip = e.target.closest('.rchip');
+  if (chip && chip.dataset.sym) { openChartModal(chip.dataset.sym); return; }
+  const row = e.target.closest('.sec-row');
+  if (row) document.getElementById('sec-exp-' + row.dataset.sec).classList.toggle('open');
 });
 
 buildClassButtons();
@@ -2101,13 +2323,22 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeChart
 // Bootstrap: load data (mock or live), then render
 (async function bootstrap() {
   const cioEl = document.getElementById('cio-view');
+  const briefEl = document.getElementById('brief-view');
   cioEl.innerHTML = `<div style="padding:48px 28px; text-align:center; color:var(--text-mute); font-size:11px;">Loading universe…</div>`;
+  briefEl.innerHTML = cioEl.innerHTML;
   try {
-    DATA = await loadData();
+    // brief_meta.json (asset class, sub-group, AUM) must load before the first render
+    const [data, meta] = await Promise.all([
+      loadData(),
+      fetch('brief_meta.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => null),
+    ]);
+    DATA = data;
+    if (meta) BRIEF_META = meta; else BRIEF_META_OK = false;
+    await new Promise(r => setTimeout(r, 30));   // let the browser paint before the heavy compute
     render();
   } catch (err) {
     console.error(err);
-    cioEl.innerHTML = `<div style="padding:48px 28px; text-align:center; color:var(--abs-dn); font-size:11px;">
+    briefEl.innerHTML = cioEl.innerHTML = `<div style="padding:48px 28px; text-align:center; color:var(--abs-dn); font-size:11px;">
       Failed to load data: ${err.message}<br>
       <span style="color:var(--text-mute);">Check MODE setting at top of script, or the /api/daily_snapshot endpoint.</span>
     </div>`;

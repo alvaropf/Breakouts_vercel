@@ -1,0 +1,732 @@
+{
+"LQD": {
+"sector": "Bonds",
+"industry": "Credit",
+"mcap": 0
+},
+"IEF": {
+"sector": "Bonds",
+"industry": "Treasuries",
+"mcap": 0
+},
+"AGG": {
+"sector": "Bonds",
+"industry": "Aggregate",
+"mcap": 0
+},
+"EMB": {
+"sector": "Bonds",
+"industry": "EM debt",
+"mcap": 0
+},
+"TLT": {
+"sector": "Bonds",
+"industry": "Treasuries",
+"mcap": 0
+},
+"SHY": {
+"sector": "Bonds",
+"industry": "Treasuries",
+"mcap": 0
+},
+"MUB": {
+"sector": "Bonds",
+"industry": "Muni",
+"mcap": 0
+},
+"HYG": {
+"sector": "Bonds",
+"industry": "Credit",
+"mcap": 0
+},
+"IAGG": {
+"sector": "Bonds",
+"industry": "Aggregate",
+"mcap": 0
+},
+"CNYA": {
+"sector": "China",
+"industry": "Greater China",
+"mcap": 0
+},
+"KWEB": {
+"sector": "China",
+"industry": "Greater China",
+"mcap": 0
+},
+"MCHI": {
+"sector": "China",
+"industry": "Greater China",
+"mcap": 0
+},
+"2822.HK": {
+"sector": "China",
+"industry": "Greater China",
+"mcap": 0
+},
+"3110.HK": {
+"sector": "China",
+"industry": "Greater China",
+"mcap": 0
+},
+"CQQQ": {
+"sector": "China",
+"industry": "Greater China",
+"mcap": 0
+},
+"CANE": {
+"sector": "Commodities",
+"industry": "Agriculture",
+"mcap": 0
+},
+"MOO": {
+"sector": "Commodities",
+"industry": "Agriculture",
+"mcap": 0
+},
+"PICK": {
+"sector": "Commodities",
+"industry": "Miners",
+"mcap": 0
+},
+"GNR": {
+"sector": "Commodities",
+"industry": "Broad commodities",
+"mcap": 0
+},
+"LIT": {
+"sector": "Commodities",
+"industry": "Miners",
+"mcap": 0
+},
+"ICLN": {
+"sector": "Commodities",
+"industry": "Clean energy",
+"mcap": 0
+},
+"URA": {
+"sector": "Commodities",
+"industry": "Miners",
+"mcap": 0
+},
+"XME": {
+"sector": "Commodities",
+"industry": "Miners",
+"mcap": 0
+},
+"GDX": {
+"sector": "Commodities",
+"industry": "Miners",
+"mcap": 0
+},
+"AIGL.L": {
+"sector": "Commodities",
+"industry": "Agriculture",
+"mcap": 0
+},
+"TINM.L": {
+"sector": "Commodities",
+"industry": "Base metals",
+"mcap": 0
+},
+"COFF.L": {
+"sector": "Commodities",
+"industry": "Agriculture",
+"mcap": 0
+},
+"COCO.L": {
+"sector": "Commodities",
+"industry": "Agriculture",
+"mcap": 0
+},
+"COPX": {
+"sector": "Commodities",
+"industry": "Miners",
+"mcap": 0
+},
+"CPER": {
+"sector": "Commodities",
+"industry": "Base metals",
+"mcap": 0
+},
+"NICK.L": {
+"sector": "Commodities",
+"industry": "Base metals",
+"mcap": 0
+},
+"PALL": {
+"sector": "Commodities",
+"industry": "Precious metals",
+"mcap": 0
+},
+"CORN": {
+"sector": "Commodities",
+"industry": "Agriculture",
+"mcap": 0
+},
+"DBA": {
+"sector": "Commodities",
+"industry": "Agriculture",
+"mcap": 0
+},
+"PPLT": {
+"sector": "Commodities",
+"industry": "Precious metals",
+"mcap": 0
+},
+"USO": {
+"sector": "Commodities",
+"industry": "Energy commodities",
+"mcap": 0
+},
+"GSG": {
+"sector": "Commodities",
+"industry": "Broad commodities",
+"mcap": 0
+},
+"SLV": {
+"sector": "Commodities",
+"industry": "Precious metals",
+"mcap": 0
+},
+"GLTR": {
+"sector": "Commodities",
+"industry": "Precious metals",
+"mcap": 0
+},
+"UGA": {
+"sector": "Commodities",
+"industry": "Energy commodities",
+"mcap": 0
+},
+"UNG": {
+"sector": "Commodities",
+"industry": "Energy commodities",
+"mcap": 0
+},
+"WEAT": {
+"sector": "Commodities",
+"industry": "Agriculture",
+"mcap": 0
+},
+"DBC": {
+"sector": "Commodities",
+"industry": "Broad commodities",
+"mcap": 0
+},
+"GLD": {
+"sector": "Commodities",
+"industry": "Precious metals",
+"mcap": 0
+},
+"ETH-USD": {
+"sector": "Cripto",
+"industry": "Crypto",
+"mcap": 0
+},
+"BTC-USD": {
+"sector": "Cripto",
+"industry": "Crypto",
+"mcap": 0
+},
+"IXJ": {
+"sector": "DM",
+"industry": "Global sectors",
+"mcap": 0
+},
+"EWS": {
+"sector": "DM",
+"industry": "Asia-Pacific DM",
+"mcap": 0
+},
+"IEFA": {
+"sector": "DM",
+"industry": "DM broad",
+"mcap": 0
+},
+"VPL": {
+"sector": "DM",
+"industry": "Asia-Pacific DM",
+"mcap": 0
+},
+"EWD": {
+"sector": "DM",
+"industry": "Europe",
+"mcap": 0
+},
+"EWN": {
+"sector": "DM",
+"industry": "Europe",
+"mcap": 0
+},
+"EWL": {
+"sector": "DM",
+"industry": "Europe",
+"mcap": 0
+},
+"EWP": {
+"sector": "DM",
+"industry": "Europe",
+"mcap": 0
+},
+"IGF": {
+"sector": "DM",
+"industry": "Global sectors",
+"mcap": 0
+},
+"EFV": {
+"sector": "DM",
+"industry": "DM broad",
+"mcap": 0
+},
+"IEUR": {
+"sector": "DM",
+"industry": "Europe",
+"mcap": 0
+},
+"EWA": {
+"sector": "DM",
+"industry": "Asia-Pacific DM",
+"mcap": 0
+},
+"EWJ": {
+"sector": "DM",
+"industry": "Asia-Pacific DM",
+"mcap": 0
+},
+"EWQ": {
+"sector": "DM",
+"industry": "Europe",
+"mcap": 0
+},
+"ACWI": {
+"sector": "DM",
+"industry": "DM broad",
+"mcap": 0
+},
+"ACWX": {
+"sector": "DM",
+"industry": "DM broad",
+"mcap": 0
+},
+"EWG": {
+"sector": "DM",
+"industry": "Europe",
+"mcap": 0
+},
+"VEA": {
+"sector": "DM",
+"industry": "DM broad",
+"mcap": 0
+},
+"EWC": {
+"sector": "DM",
+"industry": "Canada",
+"mcap": 0
+},
+"EWI": {
+"sector": "DM",
+"industry": "Europe",
+"mcap": 0
+},
+"EWU": {
+"sector": "DM",
+"industry": "Europe",
+"mcap": 0
+},
+"FEZ": {
+"sector": "DM",
+"industry": "Europe",
+"mcap": 0
+},
+"IQLT": {
+"sector": "DM",
+"industry": "DM broad",
+"mcap": 0
+},
+"ECH": {
+"sector": "EM",
+"industry": "LatAm",
+"mcap": 0
+},
+"GREK": {
+"sector": "EM",
+"industry": "EMEA",
+"mcap": 0
+},
+"UAE": {
+"sector": "EM",
+"industry": "EMEA",
+"mcap": 0
+},
+"ARGT": {
+"sector": "EM",
+"industry": "LatAm",
+"mcap": 0
+},
+"THD": {
+"sector": "EM",
+"industry": "EM Asia",
+"mcap": 0
+},
+"EPHE": {
+"sector": "EM",
+"industry": "EM Asia",
+"mcap": 0
+},
+"AIA": {
+"sector": "EM",
+"industry": "EM Asia",
+"mcap": 0
+},
+"INDA": {
+"sector": "EM",
+"industry": "India",
+"mcap": 0
+},
+"EZA": {
+"sector": "EM",
+"industry": "EMEA",
+"mcap": 0
+},
+"TUR": {
+"sector": "EM",
+"industry": "EMEA",
+"mcap": 0
+},
+"EWW": {
+"sector": "EM",
+"industry": "LatAm",
+"mcap": 0
+},
+"EWZ": {
+"sector": "EM",
+"industry": "LatAm",
+"mcap": 0
+},
+"EMXC": {
+"sector": "EM",
+"industry": "EM broad",
+"mcap": 0
+},
+"EWT": {
+"sector": "EM",
+"industry": "EM Asia",
+"mcap": 0
+},
+"EEM": {
+"sector": "EM",
+"industry": "EM broad",
+"mcap": 0
+},
+"EWY": {
+"sector": "EM",
+"industry": "EM Asia",
+"mcap": 0
+},
+"AAXJ": {
+"sector": "EM",
+"industry": "EM Asia",
+"mcap": 0
+},
+"ILF": {
+"sector": "EM",
+"industry": "LatAm",
+"mcap": 0
+},
+"EPOL": {
+"sector": "EM",
+"industry": "EMEA",
+"mcap": 0
+},
+"EIDO": {
+"sector": "EM",
+"industry": "EM Asia",
+"mcap": 0
+},
+"KSA": {
+"sector": "EM",
+"industry": "EMEA",
+"mcap": 0
+},
+"EWM": {
+"sector": "EM",
+"industry": "EM Asia",
+"mcap": 0
+},
+"EPI": {
+"sector": "India",
+"industry": "India",
+"mcap": 0
+},
+"SMIN": {
+"sector": "India",
+"industry": "India",
+"mcap": 0
+},
+"SMH": {
+"sector": "Tech",
+"industry": "Semis",
+"mcap": 0
+},
+"IGM": {
+"sector": "Tech",
+"industry": "Broad tech & AI",
+"mcap": 0
+},
+"AIQ": {
+"sector": "Tech",
+"industry": "Broad tech & AI",
+"mcap": 0
+},
+"TAN": {
+"sector": "Tech",
+"industry": "Solar",
+"mcap": 0
+},
+"SKYY": {
+"sector": "Tech",
+"industry": "Software & cloud",
+"mcap": 0
+},
+"IGV": {
+"sector": "Tech",
+"industry": "Software & cloud",
+"mcap": 0
+},
+"ARKK": {
+"sector": "Tech",
+"industry": "Broad tech & AI",
+"mcap": 0
+},
+"CIBR": {
+"sector": "Tech",
+"industry": "Software & cloud",
+"mcap": 0
+},
+"JETS": {
+"sector": "US",
+"industry": "US cyclicals & themes",
+"mcap": 0
+},
+"IWN": {
+"sector": "US",
+"industry": "US style",
+"mcap": 0
+},
+"IBB": {
+"sector": "US",
+"industry": "US health",
+"mcap": 0
+},
+"VBK": {
+"sector": "US",
+"industry": "US style",
+"mcap": 0
+},
+"IAT": {
+"sector": "US",
+"industry": "US financials",
+"mcap": 0
+},
+"ITA": {
+"sector": "US",
+"industry": "US cyclicals & themes",
+"mcap": 0
+},
+"IYT": {
+"sector": "US",
+"industry": "US cyclicals & themes",
+"mcap": 0
+},
+"XTL": {
+"sector": "US",
+"industry": "US cyclicals & themes",
+"mcap": 0
+},
+"PRN": {
+"sector": "US",
+"industry": "US cyclicals & themes",
+"mcap": 0
+},
+"AIRR": {
+"sector": "US",
+"industry": "US cyclicals & themes",
+"mcap": 0
+},
+"RSP": {
+"sector": "US",
+"industry": "US broad",
+"mcap": 0
+},
+"OEF": {
+"sector": "US",
+"industry": "US broad",
+"mcap": 0
+},
+"XLK": {
+"sector": "US",
+"industry": "US sectors",
+"mcap": 0
+},
+"XLY": {
+"sector": "US",
+"industry": "US sectors",
+"mcap": 0
+},
+"VTV": {
+"sector": "US",
+"industry": "US style",
+"mcap": 0
+},
+"RWR": {
+"sector": "US",
+"industry": "US cyclicals & themes",
+"mcap": 0
+},
+"ITB": {
+"sector": "US",
+"industry": "US cyclicals & themes",
+"mcap": 0
+},
+"IHI": {
+"sector": "US",
+"industry": "US health",
+"mcap": 0
+},
+"XRT": {
+"sector": "US",
+"industry": "US cyclicals & themes",
+"mcap": 0
+},
+"MGK": {
+"sector": "US",
+"industry": "US style",
+"mcap": 0
+},
+"SPY": {
+"sector": "US",
+"industry": "US broad",
+"mcap": 0
+},
+"QQQ": {
+"sector": "US",
+"industry": "US broad",
+"mcap": 0
+},
+"DIA": {
+"sector": "US",
+"industry": "US broad",
+"mcap": 0
+},
+"IWM": {
+"sector": "US",
+"industry": "US size",
+"mcap": 0
+},
+"XLI": {
+"sector": "US",
+"industry": "US sectors",
+"mcap": 0
+},
+"XLV": {
+"sector": "US",
+"industry": "US sectors",
+"mcap": 0
+},
+"XLU": {
+"sector": "US",
+"industry": "US sectors",
+"mcap": 0
+},
+"VTI": {
+"sector": "US",
+"industry": "US broad",
+"mcap": 0
+},
+"XLP": {
+"sector": "US",
+"industry": "US sectors",
+"mcap": 0
+},
+"XLC": {
+"sector": "US",
+"industry": "US sectors",
+"mcap": 0
+},
+"XLB": {
+"sector": "US",
+"industry": "US sectors",
+"mcap": 0
+},
+"XLE": {
+"sector": "US",
+"industry": "US sectors",
+"mcap": 0
+},
+"IJR": {
+"sector": "US",
+"industry": "US size",
+"mcap": 0
+},
+"XBI": {
+"sector": "US",
+"industry": "US health",
+"mcap": 0
+},
+"IWD": {
+"sector": "US",
+"industry": "US style",
+"mcap": 0
+},
+"XOP": {
+"sector": "US",
+"industry": "US cyclicals & themes",
+"mcap": 0
+},
+"IJH": {
+"sector": "US",
+"industry": "US size",
+"mcap": 0
+},
+"XLF": {
+"sector": "US",
+"industry": "US sectors",
+"mcap": 0
+},
+"KRE": {
+"sector": "US",
+"industry": "US financials",
+"mcap": 0
+},
+"IWF": {
+"sector": "US",
+"industry": "US style",
+"mcap": 0
+},
+"XLRE": {
+"sector": "US",
+"industry": "US sectors",
+"mcap": 0
+},
+"IAK": {
+"sector": "US",
+"industry": "US financials",
+"mcap": 0
+},
+"KBE": {
+"sector": "US",
+"industry": "US financials",
+"mcap": 0
+},
+"QUAL": {
+"sector": "US",
+"industry": "US style",
+"mcap": 0
+},
+"UFO": {
+"sector": "US",
+"industry": "US cyclicals & themes",
+"mcap": 0
+}
+}

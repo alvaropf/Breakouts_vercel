@@ -67,6 +67,24 @@ SPY is excluded from signals (it's the benchmark for the RS calculation).
 
 ---
 
+## CIO Brief tab (default view)
+
+A one-screen, rule-based read of the tape (spec: `CIO_BRIEF_ETF_SPEC.md`): regime verdict, 4 gauges,
+what changed vs 1/5/20 sessions, rule cards (R-BRD-01 … R-HLD-09), sector board by ETF sub-group,
+theme splits, largest ETFs with no signal, triggers, and a 60-session breadth history. No LLM; same data → same text.
+
+| File | Role |
+|---|---|
+| `brief.js` | Rules engine + packet builder (thresholds live in its `CONFIG`) |
+| `brief_meta.json` | Per ticker: asset class, sub-group, AUM (US$) |
+| `tools/build_brief_meta.py` | Rebuilds `brief_meta.json` from `ETF_PreselectedList.csv` (fills AUM) |
+
+The Brief always reads the whole universe (the Asset Class filter is hidden on it) and uses the same rows
+as CIO Scan. "Market cap" = fund AUM, so cap-weighted means AUM-weighted. To refresh AUM:
+`python tools/build_brief_meta.py path/to/ETF_PreselectedList.csv`, then commit `brief_meta.json`.
+
+---
+
 ## Live data — wired (Python + yfinance, Beta_Pf style)
 
 **This build is already live.** `index.html` ships with `MODE = 'live'` and
